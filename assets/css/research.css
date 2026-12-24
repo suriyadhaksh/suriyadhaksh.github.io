@@ -1,86 +1,71 @@
 /* Research page container */
 .research-section {
-    max-width: 750px;
+    max-width: var(--measure);
     margin: 60px auto;
-    padding: 0 20px;
+    padding: 0 var(--gutter);
 }
 
 .research-section h2 {
-    font-size: 24px;
+    font-size: 26px;
     color: var(--accent);
     margin-bottom: 22px;
-    border-bottom: 1px solid #222;
+    border-bottom: 1px solid var(--border);
     padding-bottom: 6px;
 }
 
 /* Individual item */
 .research-item {
-    margin-bottom: 32px;
+    margin-bottom: 36px;
+}
+
+.research-item p,
+.smash-section .smash-description {
+    font-size: var(--text-size);
+    line-height: 1.7;
+    color: var(--text);
+    margin: 0;
 }
 
 /* Research item title */
-.research-item-title {
-    font-size: 19px !important;
-    font-weight: 600;
-    color: #ffffff;
-    margin-bottom: 6px;
-    letter-spacing: 0.2px;
-}
-
-/* Research paragraphs */
-.research-item p {
-    font-size: 14.5px;
-    line-height: 1.75;
+.research-item .research-item-title {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.4;
     color: var(--text);
-    opacity: 0.85;
-    max-width: 750px;
-}
-
-/* Smash framework paragraph */
-.smash-section p.smash-description {
-    max-width: 750px;
-    font-size: 14.5px;
-    line-height: 1.75;
-    opacity: 0.85;
-    margin-bottom: 30px;
+    margin-bottom: 6px;
 }
 
 /* -------- Research Tabs -------- */
 .research-tabs {
-    max-width: 750px;              /* Match research-section width */
-    margin: 60px auto 40px;        /* Same top/bottom spacing */
-    padding: -5px 20px;               /* Same left/right padding */
-    
+    /* Line up with the text column; keep a gutter on phones */
+    margin: 60px max(var(--gutter), calc((100% - var(--measure)) / 2)) 40px;
     display: flex;
     gap: 22px;
-    
-    border-bottom: 1px solid #222;
-    padding-bottom: 10px;
-    box-sizing: border-box;
+    border-bottom: 1px solid var(--border);
 }
 
 .tab-button {
     background: none;
     border: none;
-    font-family: inherit;          /* Use site font */
-    font-size: 16px;
-    font-weight: 500;              /* Slightly stronger for tab look */
-    color: var(--text);
-    
-    padding: 6px 4px;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    font-family: var(--font-heading);
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--muted);
+    padding: 8px 4px;
     cursor: pointer;
-    opacity: 0.75;
-    transition: opacity 0.2s ease, color 0.2s ease;
+    transition: color 0.2s ease;
 }
 
 .tab-button:hover {
-    opacity: 1;
+    color: var(--accent-hover);
 }
 
 .tab-button.active {
-    border-bottom: 2px solid var(--accent);
+    border-bottom-color: var(--accent);
     color: var(--accent);
-    opacity: 1;
 }
 
 /* Tab content containers */

@@ -1,47 +1,177 @@
+/* ==========================================================
+   Design tokens. Every colour and font on the site is set here;
+   other stylesheets (and future labs) should only use var(--...).
+   ========================================================== */
 :root {
-    --bg: #0d0f16;
-    --text: #d8d8d8;
-    --accent: #4cc6ff;
-    --nav-bg: #11131c;
+    color-scheme: light;
+
+    /* Surfaces */
+    --bg: #fcfbf7;
+    --nav-bg: #fcfbf7;
+    --surface: #f3f1e9;          /* table headers, panels */
+    --border: #dcd9ce;
+
+    /* Text */
+    --text: #1f2430;
+    --muted: #5b606b;            /* dates, captions, footer */
+
+    /* Accent */
+    --accent: #14402f;
+    --accent-hover: #b0441a;
+
+    /* Research table: our work vs. existing work */
+    --mark-own: var(--accent);
+    --mark-other: var(--muted);
+
+    /* Plots */
+    --plot-bg: var(--bg);
+    --plot-curve: #1f5f8b;
+    --plot-highlight: #b0441a;
+    --plot-error: #b3224f;
+    --plot-axis: #6b6f78;
+    --plot-grid: #e4e2da;
+
+    /* Fonts */
+    --font-body: 'Outfit', system-ui, sans-serif;
+    --font-heading: var(--font-body);   /* one family site-wide */
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --text-size: 18px;           /* all running text */
+
+    /* Layout */
+    --measure: 720px;            /* text column */
+    --measure-wide: 1080px;      /* tables, plots */
+    --gutter: 20px;
 }
 
 /* Base styling */
 body {
     margin: 0;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-body);
+    font-size: var(--text-size);
+    line-height: 1.7;
     background-color: var(--bg);
     color: var(--text);
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+code,
+pre {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+}
+
+a {
+    color: var(--accent);
+}
+
+a:hover {
+    color: var(--accent-hover);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent-hover);
+    outline-offset: 3px;
 }
 
 /* Navbar */
 nav {
     background: var(--nav-bg);
-    padding: 18px 5%;
+    font-family: var(--font-heading);
+    padding: 16px 5%;
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid #222;
+    border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
     z-index: 10;
 }
 
-nav a {
-    color: var(--text);
-    text-decoration: none;
-    margin-left: 24px;
-    font-size: 15px;
+.nav-brand {
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--accent);
 }
 
-nav a:hover {
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 26px;
+}
+
+.nav-links a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 16px;
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-links a:hover {
+    color: var(--accent-hover);
+}
+
+.nav-links a[aria-current="page"] {
     color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.nav-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    margin: -6px -10px -6px 0;
+    background: none;
+    border: none;
+    color: var(--accent);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Phones: links collapse behind the menu button.
+   .has-toggle is added by script, so without JavaScript the links stay visible. */
+@media (max-width: 700px) {
+    .has-toggle .nav-toggle {
+        display: block;
+    }
+
+    .has-toggle .nav-links {
+        display: none;
+    }
+
+    .has-toggle.open .nav-links {
+        display: flex;
+        flex-direction: column;
+        flex-basis: 100%;
+        gap: 0;
+        padding-top: 10px;
+    }
+
+    .has-toggle.open .nav-links a {
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .has-toggle.open .nav-links a:last-child {
+        border-bottom: none;
+    }
 }
 
 /* Footer */
 footer {
     text-align: center;
     margin-top: 90px;
-    padding: 25px;
+    padding: 25px var(--gutter);
+    font-family: var(--font-mono);
     font-size: 13px;
-    color: #666;
+    color: var(--muted);
 }

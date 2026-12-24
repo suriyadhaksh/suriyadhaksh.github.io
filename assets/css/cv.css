@@ -1,31 +1,27 @@
-/* CV wrapper — match width/margins to research page */
+/* CV wrapper: same column as the research page */
 .cv-wrapper {
-    max-width: 750px;              /* same as research-section */
-    margin: 60px auto;             /* same top/bottom margin */
-    padding: 0 20px;
+    max-width: var(--measure);
+    margin: 60px auto;
+    padding: 0 var(--gutter);
 }
 
-/* Section headers — match research h2 style */
 .cv-section {
-    margin-bottom: 32px;           /* consistent with .research-item spacing */
+    margin-bottom: 40px;
 }
 
 .cv-section h2 {
-    font-size: 24px;               /* match research-section h2 */
-    color: var(--accent);          /* consistent accent color */
-    margin-bottom: 22px;           /* same spacing as research h2 */
-    border-bottom: 1px solid #222;
+    font-size: 26px;
+    color: var(--accent);
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--border);
     padding-bottom: 6px;
 }
 
-/* Paragraphs and list items — match research-item p */
 .cv-section p,
 .cv-section li {
-    font-size: 14.5px;             /* match research text */
-    line-height: 1.75;
+    font-size: var(--text-size);
+    line-height: 1.7;
     color: var(--text);
-    opacity: 0.85;                 /* softer tone like research page */
-    margin-bottom: 6px;            /* consistent spacing */
 }
 
 /* List styling */
@@ -35,42 +31,35 @@
     margin: 0;
 }
 
-/* Individual CV entries */
-.cv-item {
-    margin-bottom: 22px;           /* cleaner, more consistent spacing */
+.cv-section .cv-item {
+    margin-bottom: 22px;
 }
 
 .cv-item-title {
-    font-size: 19px;               /* match research-item-title */
-    font-weight: 600;
-    color: #ffffff;
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--text);
     margin-bottom: 4px;
-    letter-spacing: 0.2px;
 }
 
 .cv-item-meta {
-    font-size: 13.5px;             /* slightly larger, readable */
+    font-size: 16px;
     color: var(--muted);
-    margin-bottom: 6px;
 }
 
-/* Tagline under job titles */
+/* Text beside or under item titles */
 .tagline {
-    font-size: 14.5px;
-    line-height: 1.6;
-    opacity: 0.85;
-    margin-top: 4px;
+    font-size: var(--text-size);
+    line-height: 1.7;
 }
 
-/* Coursework grid — make consistent font + spacing */
-.course-grid {
-    display: block;
-}
-
+/* Coursework list */
 .course-grid span {
     display: block;
-    font-size: 14.5px;             /* match research paragraph font size */
-    line-height: 1.75;
-    opacity: 0.85;
+    font-size: var(--text-size);
+    line-height: 1.7;
+    color: var(--text);
     margin-bottom: 6px;
 }
