@@ -8,5 +8,18 @@ exclude:
   - vendor
   - vendor/*
 
+# Blogs: one file per blog in _blogs/ (see _layouts/blog.html)
+collections:
+  blogs:
+    output: true
+    permalink: /blogs/:name.html
+
+defaults:
+  - scope:
+      path: ""
+      type: blogs
+    values:
+      layout: blog
+
 # Helps GitHub Pages + Bundler play nicely
 plugins: []

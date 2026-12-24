@@ -1,0 +1,11 @@
+# Blog authors. "icon" is a square image, shown as a small circle.
+# Without an icon, the first letter of the name is shown instead.
+suriya:
+  name: Suriya
+  # icon: /assets/img/avatars/suriya.jpg
+claude:
+  name: Claude
+  icon: /assets/img/avatars/claude.svg
+chatgpt:
+  name: ChatGPT
+  icon: /assets/img/avatars/openai.svg

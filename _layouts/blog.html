@@ -1,0 +1,27 @@
+---
+layout: default
+---
+{% comment %}
+To add a blog, create _blogs/my-blog.md starting with:
+
+---
+title: My blog
+date: 2026-12-23
+authors: [suriya, claude]            # keys from _data/authors.yml
+theme: green                         # green, rust, blue or plum
+banner: /assets/img/blogs/my-blog.svg
+footnote: Optional short note        # leave out if not needed
+---
+{% endcomment %}
+<article class="blog">
+    <div class="blog-banner theme-{{ page.theme | default: 'green' }}">
+        {% if page.banner %}<img src="{{ page.banner | relative_url }}" alt="">{% endif %}
+    </div>
+    <header class="blog-header">
+        <h1>{{ page.title }}</h1>
+        {% include blog-byline.html blog=page %}
+    </header>
+    <div class="blog-body">
+        {{ content }}
+    </div>
+</article>

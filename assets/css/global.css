@@ -23,6 +23,16 @@
     --mark-own: var(--accent);
     --mark-other: var(--muted);
 
+    /* Blog banners: line-art ink and the pale tint behind it, one pair per era */
+    --ink-green: #14402f;        /* before 1800 */
+    --tint-green: #e3ebe4;
+    --ink-rust: #b0441a;         /* 1800s */
+    --tint-rust: #f6e6dc;
+    --ink-blue: #1f5f8b;         /* 1900-1950 */
+    --tint-blue: #e1ebf1;
+    --ink-plum: #5b3a86;         /* after 1950 */
+    --tint-plum: #ebe5f1;
+
     /* Plots */
     --plot-bg: var(--bg);
     --plot-curve: #1f5f8b;

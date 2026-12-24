@@ -1,0 +1,12 @@
+<div class="blog-authors">
+    <span class="avatars" aria-hidden="true">
+        {%- for key in include.blog.authors -%}
+        {%- assign author = site.data.authors[key] -%}
+        <span class="avatar">{% if author.icon %}<img src="{{ author.icon | relative_url }}" alt="" width="28" height="28">{% else %}{{ author.name | slice: 0 }}{% endif %}</span>
+        {%- endfor -%}
+    </span>
+    <span>{% for key in include.blog.authors %}{{ site.data.authors[key].name }}{% unless forloop.last %} + {% endunless %}{% endfor %}</span>
+</div>
+<div class="blog-meta">
+    <time datetime="{{ include.blog.date | date: '%Y-%m-%d' }}">{{ include.blog.date | date: "%-d %b %Y" }}</time>{% if include.blog.footnote %} · {{ include.blog.footnote }}{% endif %}
+</div>

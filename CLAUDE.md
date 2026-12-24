@@ -17,7 +17,7 @@ All values are defined as CSS variables in `assets/css/global.css`, which is the
 
 ## Legends of numerical analysis (blog)
 - Banknote-style, engraved artwork carries the colour. The page around it stays quiet and matches the rest of the site.
-- Planned: one ink colour per era, not yet in the CSS.
+- One ink colour per era, each with a pale tint behind it (`--ink-*` and `--tint-*` in `global.css`).
   - Before 1800: green `#14402f`
   - 1800s: rust `#b0441a`
   - 1900–1950: blue `#1f5f8b`

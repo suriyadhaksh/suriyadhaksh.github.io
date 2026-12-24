@@ -9,6 +9,7 @@
         <a href="{{ '/index.html' | relative_url }}"{% if page.url == '/index.html' or page.url == '/' %} aria-current="page"{% endif %}>Home</a>
         <a href="{{ '/research.html' | relative_url }}"{% if page.url == '/research.html' %} aria-current="page"{% endif %}>Research</a>
         <a href="{{ '/notes.html' | relative_url }}"{% if page.url == '/notes.html' %} aria-current="page"{% endif %}>Notes</a>
+        <a href="{{ '/blogs.html' | relative_url }}"{% if page.url == '/blogs.html' or page.collection == 'blogs' %} aria-current="page"{% endif %}>Blogs</a>
         <a href="{{ '/cv.html' | relative_url }}"{% if page.url == '/cv.html' %} aria-current="page"{% endif %}>CV</a>
         <a href="{{ '/contact.html' | relative_url }}"{% if page.url == '/contact.html' %} aria-current="page"{% endif %}>Contact</a>
     </div>

@@ -1,0 +1,28 @@
+---
+layout: default
+title: Blogs
+permalink: /blogs.html
+---
+
+<section class="blogs">
+    <h1>Blogs</h1>
+
+    {% assign blogs = site.blogs | sort: "date" | reverse %}
+    {% if blogs.size > 0 %}
+    <div class="blog-grid">
+        {% for blog in blogs %}
+        <a class="blog-card" href="{{ blog.url | relative_url }}">
+            <div class="blog-banner theme-{{ blog.theme | default: 'green' }}">
+                {% if blog.banner %}<img src="{{ blog.banner | relative_url }}" alt="">{% endif %}
+            </div>
+            <div class="blog-card-text">
+                <h2>{{ blog.title }}</h2>
+                {% include blog-byline.html blog=blog %}
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="blogs-empty">First blog coming soon.</p>
+    {% endif %}
+</section>
