@@ -4,6 +4,7 @@ theme: null
 exclude:
   - Gemfile
   - Gemfile.lock
+  - CLAUDE.md
   - vendor
   - vendor/*
 
