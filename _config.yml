@@ -13,6 +13,14 @@ collections:
   blogs:
     output: true
     permalink: /blogs/:name.html
+  # Labs: one file per lab in _labs/ (see _layouts/lab.html)
+  labs:
+    output: true
+    permalink: /labs/:name.html
+  # Lab topics: one file per topic; its artwork is _includes/lab-art/<name>.svg
+  lab_topics:
+    output: true
+    permalink: /labs/:name.html
 
 defaults:
   - scope:
@@ -20,6 +28,16 @@ defaults:
       type: blogs
     values:
       layout: blog
+  - scope:
+      path: ""
+      type: labs
+    values:
+      layout: lab
+  - scope:
+      path: ""
+      type: lab_topics
+    values:
+      layout: lab-topic
 
 # Helps GitHub Pages + Bundler play nicely
 plugins: []

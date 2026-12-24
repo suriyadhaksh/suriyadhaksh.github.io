@@ -1,0 +1,27 @@
+---
+layout: default
+---
+{% comment %}
+To add a lab, create _labs/my-lab.html starting with:
+
+---
+title: My lab
+summary: One line for the card and the top of the lab
+topic: numerical-analysis            # file name in _lab_topics/
+order: 3                             # position on the topic page
+theme: green                         # green, rust, blue or plum
+banner: /assets/img/labs/my-lab.svg
+script: /assets/js/labs/my-lab.js    # uses LabPlot from assets/js/lab-plot.js
+---
+{% endcomment %}
+<article class="lab">
+    <header class="lab-header">
+        {% assign topic = site.lab_topics | where: "slug", page.topic | first %}
+        <p class="lab-crumbs"><a href="{{ '/labs.html' | relative_url }}">Labs</a> / <a href="{{ topic.url | relative_url }}">{{ topic.title }}</a></p>
+        <h1>{{ page.title }}</h1>
+        <p>{{ page.summary }}</p>
+    </header>
+    {{ content }}
+</article>
+<script src="{{ '/assets/js/lab-plot.js' | relative_url }}"></script>
+<script src="{{ page.script | relative_url }}"></script>

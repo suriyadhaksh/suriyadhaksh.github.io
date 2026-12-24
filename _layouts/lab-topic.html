@@ -1,0 +1,35 @@
+---
+layout: default
+---
+{% comment %}
+To add a topic, create _lab_topics/my-topic.html with title, summary, order and ink,
+and draw its artwork in _includes/lab-art/my-topic.svg.
+{% endcomment %}
+{% assign labs = site.labs | where: "topic", page.slug | sort: "order" %}
+<div class="labs-page">
+    <section class="labs-hero ink-{{ page.ink }}">
+        <div>
+            <p class="lab-crumbs"><a href="{{ '/labs.html' | relative_url }}">Labs</a> / {{ page.title }}</p>
+            <h1>{{ page.title }}</h1>
+            <p>{{ page.summary }}</p>
+        </div>
+        <div class="lab-art">{% include lab-art/{{ page.slug }}.svg %}</div>
+    </section>
+
+    {% if labs.size > 0 %}
+    <h2 class="labs-heading">Labs</h2>
+    <div class="topic-grid topic-grid-labs">
+        {% for lab in labs %}
+        <a class="topic-card ink-{{ lab.theme }}" href="{{ lab.url | relative_url }}">
+            <div class="lab-art">{% if lab.banner %}<img src="{{ lab.banner | relative_url }}" alt="">{% endif %}</div>
+            <div class="topic-text">
+                <h3>{{ lab.title }}</h3>
+                <p>{{ lab.summary }}</p>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>The first lab for this topic is coming soon.</p>
+    {% endif %}
+</div>

@@ -1,0 +1,77 @@
+---
+title: When does a time step blow up?
+summary: Cool a hot bar one time step at a time, and find the step size where the method falls apart.
+topic: numerical-analysis
+order: 2
+theme: blue
+banner: /assets/img/labs/heat-equation.svg
+script: /assets/js/labs/heat-equation.js
+---
+<div class="lab-bench">
+    <section class="lab-plot lab-main">
+        <h2>Temperature along the bar</h2>
+        <div class="lab-canvas"><canvas id="bar-plot" role="img" aria-label="Numerical and exact temperature along the bar. The readouts give the time and the error."></canvas></div>
+        <div class="lab-legend"><span>Exact</span><span class="key-highlight">Numerical</span></div>
+    </section>
+
+    <div class="lab-side">
+        <fieldset>
+            <legend>Starting temperature</legend>
+            <div class="lab-choices">
+                <label><input type="radio" name="shape" value="pulse" checked>Hot middle</label>
+                <label><input type="radio" name="shape" value="sine">Sine</label>
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend>Method</legend>
+            <div class="lab-choices">
+                <label><input type="radio" name="scheme" value="forward" checked>Forward Euler</label>
+                <label><input type="radio" name="scheme" value="backward">Backward Euler</label>
+                <label><input type="radio" name="scheme" value="crank">Crank–Nicolson</label>
+            </div>
+        </fieldset>
+        <div class="lab-control">
+            <label for="ratio">Step ratio r = Δt/Δx² <output id="ratio-out" for="ratio"></output></label>
+            <input type="range" id="ratio" min="0.1" max="5" step="0.05" value="0.4">
+        </div>
+        <div class="lab-control">
+            <label for="points">Grid intervals <output id="points-out" for="points"></output></label>
+            <input type="range" id="points" min="10" max="50" step="10" value="20">
+        </div>
+        <div class="lab-buttons">
+            <button type="button" id="play">Play</button>
+            <button type="button" id="step">Step</button>
+            <button type="button" id="reset">Reset</button>
+        </div>
+        <dl class="lab-readouts">
+            <div><dt>Time</dt><dd id="time"></dd></div>
+            <div><dt>Steps taken</dt><dd id="steps"></dd></div>
+            <div><dt>Time step Δt</dt><dd id="dt"></dd></div>
+            <div><dt>Largest error</dt><dd id="error"></dd></div>
+            <div><dt>Method is</dt><dd id="status"></dd></div>
+        </dl>
+    </div>
+
+    <section class="lab-plot lab-second">
+        <h2>Error over time</h2>
+        <div class="lab-canvas"><canvas id="error-plot" role="img" aria-label="Largest error against time, with the error on a logarithmic scale."></canvas></div>
+    </section>
+</div>
+
+<div class="lab-text">
+    <h2>Try it</h2>
+    <ol>
+        <li>Press Play with forward Euler at $r = 0.4$. Then set $r = 0.6$ and play again. A slightly bigger step should be slightly less accurate. Is that what happens?</li>
+        <li>Keep $r = 0.6$ and switch to the sine. It looks fine for a long time, then fails anyway. Where could the zigzag have come from?</li>
+        <li>Set $r = 5$ and try backward Euler, then Crank–Nicolson, on the hot middle. Neither blows up, but one of them gives a wiggly answer.</li>
+    </ol>
+
+    <h2>How it works</h2>
+    <p>A bar is held at temperature zero at both ends. Heat flows from hot to cold, which the heat equation describes:</p>
+    $$\frac{\partial u}{\partial t} = \frac{\partial^2 u}{\partial x^2}$$
+    <p>We keep the temperature only at grid points $\Delta x$ apart and move forward in steps of $\Delta t$. Forward Euler works out each new value from three old ones:</p>
+    $$u_i^{\text{new}} = u_i + r\,(u_{i-1} - 2u_i + u_{i+1}), \qquad r = \frac{\Delta t}{\Delta x^2}$$
+    <p>Collect the $u_i$ terms and its weight is $1 - 2r$. If $r$ is above $1/2$ that weight is negative, so a hot point can push itself below its neighbours. The next step overcorrects the other way, and a zigzag grows until it swamps the answer. The zigzag does not need to be there at the start: the tiny rounding errors in computer arithmetic are enough to begin it.</p>
+    <p>Backward Euler uses the new values on the right-hand side, so every step means solving a small system of equations. In return it is stable for any $r$. Crank–Nicolson averages the old and new versions. It is also stable and more accurate in time, but with large steps it damps zigzags very slowly, so sharp corners leave wiggles behind.</p>
+    <p>The limit $r \le 1/2$ is expensive. Halve $\Delta x$ and $\Delta t$ must be four times smaller. That is why methods that solve a system at each step are often worth the extra work.</p>
+</div>

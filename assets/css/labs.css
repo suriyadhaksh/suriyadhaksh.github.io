@@ -1,0 +1,500 @@
+/* Labs page and topic pages: graph paper with outlined cards.
+   --ink is the topic colour; panels are a wash of it over the paper. */
+.ink-green { --ink: var(--ink-green); }
+.ink-rust { --ink: var(--ink-rust); }
+.ink-blue { --ink: var(--ink-blue); }
+.ink-plum { --ink: var(--ink-plum); }
+.ink-gold { --ink: var(--ink-gold); }
+
+.labs-page {
+    padding: 44px var(--gutter) 70px;
+    margin-bottom: -60px;
+    border-bottom: 1px solid var(--border);
+    background-image:
+        linear-gradient(var(--plot-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--plot-grid) 1px, transparent 1px);
+    background-size: 28px 28px;
+    background-position: center top;
+}
+
+.labs-page > * {
+    max-width: var(--measure-wide);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.labs-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 40px 64px;
+    align-items: center;
+    margin-bottom: 64px;
+}
+
+.labs-hero h1 {
+    margin: 0 0 20px;
+    font-size: clamp(36px, 5.4vw, 58px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+    text-wrap: balance;
+}
+
+.labs-hero h1 em {
+    font-style: normal;
+    color: var(--accent-hover);
+    text-decoration: underline wavy 2px;
+    text-underline-offset: 0.2em;
+}
+
+.labs-hero p {
+    max-width: 30em;
+    margin: 0 0 12px;
+}
+
+.labs-count {
+    color: var(--muted);
+}
+
+/* Live figure: a sheet pinned to the page */
+.labs-sheet {
+    margin: 0;
+    padding: 14px 18px 12px;
+    background: var(--bg);
+    border: 1.5px solid var(--text);
+    box-shadow: 7px 7px 0 var(--text);
+}
+
+.labs-sheet .lab-control {
+    margin: 4px 0 0;
+}
+
+.labs-sheet figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 16px;
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+}
+
+.labs-page h2.labs-heading {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 30px;
+    color: var(--accent);
+}
+
+/* Cards: a wide one and a narrow one, then three across */
+.topic-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.topic-card {
+    grid-column: span 4;
+    display: flex;
+    flex-direction: column;
+    padding: 9px;
+    color: var(--text);
+    text-decoration: none;
+    background: var(--bg);
+    border: 1.5px solid var(--text);
+    border-radius: 10px;
+    box-shadow: 0 3px 0 var(--border);
+}
+
+.topic-grid-topics .topic-card:nth-child(1) { grid-column: span 7; }
+.topic-grid-topics .topic-card:nth-child(2) { grid-column: span 5; }
+.topic-grid-labs .topic-card { grid-column: span 6; }
+
+a.topic-card {
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+a.topic-card:hover {
+    color: var(--text);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 0 var(--ink);
+}
+
+.topic-text {
+    padding: 16px 14px 12px;
+}
+
+.topic-text h3 {
+    margin: 0 0 6px;
+    font-size: 25px;
+}
+
+a.topic-card:hover h3 {
+    color: var(--accent-hover);
+}
+
+.topic-text p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.topic-text .topic-status {
+    margin-top: 12px;
+    font-weight: 500;
+}
+
+a.topic-card .topic-status {
+    color: var(--ink);
+}
+
+/* Artwork */
+.lab-art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 190px;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--ink) 55%, var(--bg));
+    border-radius: 6px;
+    background: radial-gradient(circle,
+        color-mix(in srgb, var(--ink) 10%, var(--bg)),
+        color-mix(in srgb, var(--ink) 34%, var(--bg)));
+}
+
+.lab-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.lab-art svg,
+.labs-sheet svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 2.6;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.lab-art .thin { stroke-width: 1.2; }
+.lab-art .accent { stroke: var(--ink); stroke-width: 3.2; }
+.lab-art .paper { fill: var(--bg); }
+.lab-art .dot { fill: var(--ink); stroke: var(--bg); stroke-width: 1.5; }
+.lab-art .hole { fill: color-mix(in srgb, var(--ink) 25%, var(--bg)); }
+
+.labs-sheet svg { height: auto; }
+.labs-sheet .strip { fill: var(--tint-rust); stroke: var(--plot-highlight); stroke-width: 1.2; }
+.labs-sheet .curve { stroke: var(--plot-curve); stroke-width: 3.5; }
+
+/* Topic page */
+.lab-crumbs {
+    font-size: 16px;
+}
+
+.labs-hero .lab-art {
+    height: 230px;
+}
+
+@media (min-width: 861px) {
+    .topic-grid-topics .topic-card:nth-child(1) {
+        flex-direction: row-reverse;
+    }
+
+    .topic-grid-topics .topic-card:nth-child(1) .lab-art {
+        flex: 0 0 56%;
+        height: auto;
+    }
+
+    .topic-grid-topics .topic-card:nth-child(1) .topic-text {
+        flex: 1;
+        align-self: center;
+    }
+
+    .topic-grid-topics .topic-card:nth-child(1) h3 {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 860px) {
+    .labs-hero {
+        grid-template-columns: minmax(0, 1fr);
+        margin-bottom: 48px;
+    }
+
+    .topic-grid .topic-card:nth-child(n) {
+        grid-column: span 6;
+    }
+}
+
+@media (max-width: 600px) {
+    .topic-grid .topic-card:nth-child(n) {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    a.topic-card { transition: none; }
+}
+
+/* Single lab */
+.lab {
+    max-width: var(--measure-wide);
+    margin: 40px auto;
+    padding: 0 var(--gutter);
+}
+
+.lab-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.lab-header h1 {
+    font-size: clamp(30px, 6vw, 40px);
+    color: var(--accent);
+    margin: 0 0 8px;
+}
+
+.lab-header p {
+    margin: 0;
+}
+
+.lab-header .lab-crumbs {
+    margin-bottom: 8px;
+}
+
+/* Main plot and second plot on the left, controls on the right.
+   On phones the order is main plot, controls, second plot. */
+.lab-bench {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-areas: "main side" "second side";
+    grid-template-rows: auto 1fr;
+    gap: 28px 32px;
+}
+
+.lab-main { grid-area: main; }
+.lab-side { grid-area: side; }
+.lab-second { grid-area: second; }
+
+@media (max-width: 860px) {
+    .lab-bench {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "main" "side" "second";
+        grid-template-rows: none;
+    }
+}
+
+/* Plots */
+.lab-plot {
+    margin: 0;
+}
+
+.lab-plot h2 {
+    font-size: 20px;
+    color: var(--accent);
+    margin: 0 0 4px;
+}
+
+.lab-canvas {
+    position: relative;
+}
+
+.lab-canvas canvas {
+    display: block;
+    width: 100%;
+    touch-action: pan-y;
+}
+
+.lab-tip {
+    position: absolute;
+    top: 8px;
+    padding: 6px 10px;
+    font-size: 14px;
+    line-height: 1.45;
+    white-space: nowrap;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    pointer-events: none;
+}
+
+.lab-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 20px;
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.lab-legend span::before {
+    content: "";
+    display: inline-block;
+    width: 22px;
+    margin-right: 8px;
+    vertical-align: middle;
+    border-top: 3px solid var(--plot-curve);
+}
+
+.lab-legend .key-highlight::before { border-color: var(--plot-highlight); }
+.lab-legend .key-guide::before { border-top: 2px dashed var(--plot-axis); }
+
+/* Controls */
+.lab-side fieldset {
+    border: none;
+    margin: 0 0 20px;
+    padding: 0;
+    min-width: 0;
+}
+
+.lab-side legend,
+.lab-control label {
+    padding: 0;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.lab-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.lab-choices label {
+    position: relative;
+    padding: 5px 12px;
+    font-size: 16px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+}
+
+.lab-choices input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.lab-choices label:hover {
+    border-color: var(--accent-hover);
+}
+
+.lab-choices label:has(:checked) {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+}
+
+.lab-choices label:has(:focus-visible) {
+    outline: 2px solid var(--accent-hover);
+    outline-offset: 2px;
+}
+
+.lab-control {
+    margin-bottom: 14px;
+}
+
+.lab-control label {
+    display: flex;
+    justify-content: space-between;
+}
+
+.lab-control output {
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+}
+
+.lab-control input {
+    width: 100%;
+    height: 28px;
+    margin: 0;
+    accent-color: var(--accent);
+}
+
+.lab-buttons {
+    display: flex;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.lab-buttons button {
+    flex: 1;
+    padding: 8px 0;
+    font: inherit;
+    font-size: 16px;
+    color: var(--accent);
+    background: var(--bg);
+    border: 1px solid var(--accent);
+    cursor: pointer;
+}
+
+.lab-buttons button:first-child {
+    background: var(--accent);
+    color: var(--bg);
+}
+
+.lab-buttons button:hover {
+    border-color: var(--accent-hover);
+    background: var(--accent-hover);
+    color: var(--bg);
+}
+
+/* Readouts */
+.lab-readouts {
+    margin: 0;
+    padding: 6px 16px;
+    font-size: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.lab-readouts div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 5px 0;
+}
+
+.lab-readouts div + div {
+    border-top: 1px solid var(--border);
+}
+
+.lab-readouts dt {
+    color: var(--muted);
+}
+
+.lab-readouts dd {
+    margin: 0;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.lab-readouts dd.is-bad {
+    color: var(--plot-error);
+    font-weight: 500;
+}
+
+/* Explanation */
+.lab-text {
+    max-width: var(--measure);
+    margin: 48px auto 0;
+}
+
+.lab-text h2 {
+    font-size: 26px;
+    color: var(--accent);
+}
+
+.lab-text li {
+    margin-bottom: 10px;
+}
+
+.lab-text mjx-container[display="true"] {
+    overflow-x: auto;
+    overflow-y: hidden;
+}

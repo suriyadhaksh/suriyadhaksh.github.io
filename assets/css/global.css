@@ -32,6 +32,7 @@
     --tint-blue: #e1ebf1;
     --ink-plum: #5b3a86;         /* after 1950 */
     --tint-plum: #ebe5f1;
+    --ink-gold: #8a6410;         /* labs only */
 
     /* Plots */
     --plot-bg: var(--bg);

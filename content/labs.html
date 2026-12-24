@@ -1,0 +1,47 @@
+---
+layout: default
+title: Labs
+permalink: /labs.html
+---
+{% comment %} Topics come from _lab_topics/, labs from _labs/. {% endcomment %}
+{% assign topics = site.lab_topics | sort: "order" %}
+<div class="labs-page">
+    <section class="labs-hero">
+        <div>
+            <h1>Learn the maths by <em>playing with it</em></h1>
+            <p>Small experiments that run in your browser. Move a slider, switch the method and see what changes.</p>
+            <p class="labs-count">{{ topics.size }} topics, {{ site.labs.size }} labs so far</p>
+        </div>
+        <figure class="labs-sheet">
+            <svg id="hero-figure" viewBox="0 0 440 230" role="img" aria-label="Strips filling the area under a curve"></svg>
+            <div class="lab-control">
+                <label for="hero-n">Strips <output id="hero-count" for="hero-n"></output></label>
+                <input type="range" id="hero-n" min="1" max="60" value="9">
+            </div>
+            <figcaption>
+                <span id="hero-error"></span>
+                <a href="{{ '/labs/riemann-sums.html' | relative_url }}">Open the full lab</a>
+            </figcaption>
+        </figure>
+    </section>
+
+    <h2 class="labs-heading">Pick a topic</h2>
+    <div class="topic-grid topic-grid-topics">
+        {% for topic in topics %}
+        {% assign labs = site.labs | where: "topic", topic.slug %}
+        {% if labs.size > 0 %}
+        <a class="topic-card ink-{{ topic.ink }}" href="{{ topic.url | relative_url }}">
+        {% else %}
+        <div class="topic-card ink-{{ topic.ink }}">
+        {% endif %}
+            <div class="lab-art">{% include lab-art/{{ topic.slug }}.svg %}</div>
+            <div class="topic-text">
+                <h3>{{ topic.title }}</h3>
+                <p>{{ topic.summary }}</p>
+                <p class="topic-status">{% if labs.size == 0 %}Coming soon{% elsif labs.size == 1 %}1 lab{% else %}{{ labs.size }} labs{% endif %}</p>
+            </div>
+        {% if labs.size > 0 %}</a>{% else %}</div>{% endif %}
+        {% endfor %}
+    </div>
+</div>
+<script src="{{ '/assets/js/labs-hero.js' | relative_url }}"></script>
