@@ -1,0 +1,81 @@
+---
+title: The secant method
+summary: Find a root without a derivative, using a line through the last two points.
+topic: numerical-analysis
+order: 5
+theme: green
+banner: /assets/img/labs/secant-method.svg
+script: /assets/js/labs/root-finding.js
+---
+<div class="lab-bench" data-method="secant">
+    <section class="lab-plot lab-main">
+        <h2>Follow the line to the axis</h2>
+        <div class="lab-canvas"><canvas id="root-plot" role="img" aria-label="The function and the lines used at each step to find where it crosses zero. The readouts give the values."></canvas></div>
+        <div class="lab-legend"><span>f(x)</span><span class="key-highlight">Latest line</span><span class="key-muted">Earlier steps</span></div>
+    </section>
+
+    <div class="lab-side">
+        <fieldset>
+            <legend>Function</legend>
+            <div class="lab-choices">
+                <label><input type="radio" name="function" value="square" checked>x² − 2</label>
+                <label><input type="radio" name="function" value="cosine">cos x − x</label>
+                <label><input type="radio" name="function" value="cubic">x³ − 2x + 2</label>
+                <label><input type="radio" name="function" value="arctan">arctan x</label>
+                <label><input type="radio" name="function" value="double">(x − 1)²</label>
+            </div>
+        </fieldset>
+        <div class="lab-control">
+            <label for="x0">First point x₀ <output id="x0-out" for="x0"></output></label>
+            <input type="range" id="x0" min="-3" max="3" step="0.05">
+        </div>
+        <div class="lab-control">
+            <label for="x1">Second point x₁ <output id="x1-out" for="x1"></output></label>
+            <input type="range" id="x1" min="-3" max="3" step="0.05">
+        </div>
+        <fieldset>
+            <legend>View</legend>
+            <div class="lab-choices">
+                <label><input type="radio" name="view" value="whole" checked>Whole curve</label>
+                <label><input type="radio" name="view" value="close">Follow the steps</label>
+            </div>
+        </fieldset>
+        <div class="lab-buttons">
+            <button type="button" id="play">Play</button>
+            <button type="button" id="step">Step</button>
+            <button type="button" id="reset">Reset</button>
+        </div>
+        <dl class="lab-readouts">
+            <div><dt>Steps taken</dt><dd id="steps"></dd></div>
+            <div><dt>Current x</dt><dd id="x"></dd></div>
+            <div><dt>f(x)</dt><dd id="value"></dd></div>
+            <div><dt>Error</dt><dd id="error"></dd></div>
+            <div><dt>Status</dt><dd id="status"></dd></div>
+        </dl>
+    </div>
+
+    <section class="lab-plot lab-second">
+        <h2>Error against work</h2>
+        <div class="lab-canvas"><canvas id="error-plot" role="img" aria-label="Distance to the nearest root, on a logarithmic scale, as the method runs."></canvas></div>
+        <div class="lab-legend"><span class="key-highlight">Secant</span><span class="key-muted">Newton, starting from x₁</span></div>
+    </section>
+</div>
+
+<div class="lab-text">
+    <h2>Try it</h2>
+    <ol>
+        <li>Stay on $x^2 - 2$ and press Step a few times. Which two points does each new line go through?</li>
+        <li>Play to the end and look at the error plot. The secant method takes more steps than Newton. Does it also take more work?</li>
+        <li>On $x^2 - 2$, set $x_0 = -2$ and $x_1 = 2$. Why does the method stop at once?</li>
+        <li>Pick $x^3 - 2x + 2$ with $x_0 = 0$ and $x_1 = 1$, the two points Newton gets stuck between. What happens here?</li>
+    </ol>
+
+    <h2>How it works</h2>
+    <p>Newton's method needs the slope $f'(x_n)$. Often there is no formula for it, or it is expensive to work out. The secant method estimates the slope from the last two points instead:</p>
+    $$x_{n+1} = x_n - f(x_n)\,\frac{x_n - x_{n-1}}{f(x_n) - f(x_{n-1})}$$
+    <p>This is where the straight line through the two points crosses zero. It needs two starting points, but they do not have to be on opposite sides of the root.</p>
+    <p>Close to a root where the slope is not zero, the errors satisfy</p>
+    $$|x_{n+1} - r| \;\approx\; C\,|x_n - r|^{\varphi}, \qquad \varphi = \frac{1 + \sqrt{5}}{2} \approx 1.618$$
+    <p>The power is the golden ratio. That is slower per step than Newton's power of 2. But a Newton step works out both $f$ and $f'$, while a secant step needs only one new value of $f$. Two secant steps cost about as much as one Newton step, and together they raise the error to the power $\varphi^2 \approx 2.618$. So when $f'$ costs as much as $f$, the secant method is usually the cheaper choice.</p>
+    <p>It shares Newton's weaknesses. A bad start can send it far away, and if the two heights are equal the line is flat and never reaches the axis.</p>
+</div>

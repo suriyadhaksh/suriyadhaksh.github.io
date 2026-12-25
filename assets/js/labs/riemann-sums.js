@@ -12,10 +12,55 @@ const Riemann = (function () {
         left: { name: "Left", order: 1, piece: (f, x, h) => h * f(x) },
         right: { name: "Right", order: 1, piece: (f, x, h) => h * f(x + h) },
         midpoint: { name: "Midpoint", order: 2, piece: (f, x, h) => h * f(x + h / 2) },
-        trapezoid: { name: "Trapezoid", order: 2, piece: (f, x, h) => h * (f(x) + f(x + h)) / 2 }
+        trapezoid: { name: "Trapezoid", order: 2, piece: (f, x, h) => h * (f(x) + f(x + h)) / 2 },
+        gauss: { name: "Gauss" }             // one polynomial over the whole interval, no pieces
     };
 
+    /* Gauss points and weights on [-1, 1]: the points are the roots of the Legendre polynomial P_n */
+    const savedGauss = [];
+    function gauss(n) {
+        if (savedGauss[n]) return savedGauss[n];
+        const x = [], w = [];
+        for (let i = 0; i < n; i++) {
+            let t = -Math.cos(Math.PI * (i + 0.75) / (n + 0.5)), slope = 1;
+            for (let pass = 0; pass < 10; pass++) {          // Newton's method
+                let p = 1, before = 0;
+                for (let k = 1; k <= n; k++) [p, before] = [((2 * k - 1) * t * p - (k - 1) * before) / k, p];
+                slope = n * (t * p - before) / (t * t - 1);
+                t -= p / slope;
+            }
+            x.push(t);
+            w.push(2 / ((1 - t * t) * slope * slope));
+        }
+        return savedGauss[n] = { x, w };
+    }
+
+    /* The polynomial through the n Gauss points. Its area is exactly the Gauss sum. */
+    function gaussCurve(f, a, b, n) {
+        const { x, w } = gauss(n), mid = (a + b) / 2, half = (b - a) / 2;
+        const y = x.map(t => f(mid + half * t));
+        const v = x.map((t, i) => (i % 2 ? -1 : 1) * Math.sqrt((1 - t * t) * w[i]));
+        const p = s => {
+            const t = (s - mid) / half;
+            let top = 0, bottom = 0;
+            for (let i = 0; i < n; i++) {
+                if (Math.abs(t - x[i]) < 1e-14) return y[i];
+                top += v[i] * y[i] / (t - x[i]);
+                bottom += v[i] / (t - x[i]);
+            }
+            return top / bottom;
+        };
+        return { p, points: x.map((t, i) => [mid + half * t, y[i]]) };
+    }
+
+    /* How many times f is worked out */
+    const evaluations = (rule, n) => rule === "trapezoid" ? n + 1 : n;
+
     function sum(rule, f, a, b, n) {
+        if (rule === "gauss") {
+            const { x, w } = gauss(n), mid = (a + b) / 2, half = (b - a) / 2;
+            return half * x.reduce((total, t, i) => total + w[i] * f(mid + half * t), 0);
+        }
         const h = (b - a) / n;
         let total = 0;
         for (let i = 0; i < n; i++) total += rules[rule].piece(f, a + i * h, h);
@@ -34,19 +79,19 @@ const Riemann = (function () {
         return e < 1e-13 ? 0 : e;
     }
 
-    return { functions, rules, sum, exact, error };
+    return { functions, rules, gauss, gaussCurve, evaluations, sum, exact, error };
 })();
 
 /* Page */
 if (typeof document !== "undefined") (function () {
-    const STEPS = 24, N_MAX = 100;           // a and b sliders move in 24 steps
+    const STEPS = 24, N_MAX = 100, FLOOR = 1e-14;           // a and b sliders move in 24 steps
     const $ = id => document.getElementById(id);
     const picked = name => document.querySelector(`input[name="${name}"]:checked`).value;
     const format = LabPlot.format;
 
     const areaPlot = new LabPlot($("area-plot"), { xLabel: "x", yLabel: "f(x)", height: 360 });
     const errorPlot = new LabPlot($("error-plot"), {
-        xLabel: "number of pieces n", yLabel: "error", logX: true, logY: true, height: 280
+        xLabel: "times f is worked out", yLabel: "error", logX: true, logY: true, height: 280
     });
 
     function resetInterval() {
@@ -66,7 +111,14 @@ if (typeof document !== "undefined") (function () {
 
         /* Shapes */
         const shapes = [], samples = [];
-        for (let i = 0; i < n; i++) {
+        if (rule === "gauss") {
+            const { p, points } = Riemann.gaussCurve(fn.f, a, b, n);
+            samples.push(...points);
+            shapes.push({
+                points: [[a, 0], ...LabPlot.sample(p, a, b), [b, 0]],
+                fill: "--tint-rust", color: "--plot-highlight", width: 1
+            });
+        } else for (let i = 0; i < n; i++) {
             const x = a + i * h, r = x + h;
             let yl, yr;
             if (rule === "trapezoid") {
@@ -101,39 +153,51 @@ if (typeof document !== "undefined") (function () {
             tip: x => ({ x, lines: ["x = " + format(x), "f(x) = " + format(fn.f(x))] })
         });
 
-        /* Error against n */
-        const errors = [];
-        for (let k = 1; k <= N_MAX; k++) errors.push([k, Riemann.error(rule, fn, a, b, k)]);
-        const visible = errors.filter(p => p[1] > 0);
-        const last = visible.length ? visible[visible.length - 1] : [1, 1];
-        const guide = [1, N_MAX].map(k => [k, 4 * last[1] * (last[0] / k) ** order]);
+        /* Error against the number of evaluations. The axes fit the chosen rule. */
+        const line = name => Array.from({ length: N_MAX }, (_, i) =>
+            [Riemann.evaluations(name, i + 1), Riemann.error(name, fn, a, b, i + 1)]);
+        const errors = line(rule);
+        /* Gauss soon reaches rounding level, which is drawn as a flat line at the bottom */
+        const drawn = rule === "gauss" ? errors.map(p => [p[0], Math.max(p[1], FLOOR)]) : errors;
+        const visible = drawn.filter(p => p[1] > 0);
+        let guide = [];
+        if (order && visible.length) {
+            const last = visible[visible.length - 1], pieces = errors.indexOf(last) + 1;
+            guide = errors.map((p, i) => [p[0], 4 * last[1] * (pieces / (i + 1)) ** order]);
+        }
         const all = visible.concat(guide).map(p => Math.log10(p[1]));
-        const current = errors[n - 1];
+        const current = drawn[n - 1];
+        const others = Object.keys(Riemann.rules).filter(name => name !== rule);
         errorPlot.show({
-            xRange: [1, N_MAX],
-            yRange: [10 ** Math.floor(Math.min(...all)), 10 ** Math.ceil(Math.max(...all))],
-            layers: visible.length ? [
+            xRange: [1, N_MAX + 1],
+            yRange: all.length ? [10 ** Math.floor(Math.min(...all)), 10 ** Math.ceil(Math.max(...all))] : [FLOOR, 1],
+            layers: [
+                ...others.map(name => ({ points: line(name), color: "--plot-axis", width: 1 })),
                 { points: guide, color: "--plot-axis", width: 1.5, dash: [6, 5] },
-                { points: errors, color: "--plot-curve" },
+                { points: drawn, color: "--plot-curve", width: 2.5 },
                 { points: [current], color: "--plot-highlight", line: false, dots: 6 }
-            ] : [],
+            ],
             tip: x => {
-                const k = Math.min(N_MAX, Math.max(1, Math.round(x)));
-                return { x: k, lines: ["n = " + k, "error = " + format(errors[k - 1][1])] };
+                const first = errors[0][0];
+                const k = Math.min(N_MAX, Math.max(1, Math.round(x) - first + 1));
+                return { x: errors[k - 1][0], lines: ["n = " + k, "error = " + format(errors[k - 1][1])] };
             }
         });
+        $("guide-label").hidden = !order;
         $("guide-label").textContent = order === 1
             ? "Guide: 10 times the pieces, 10 times less error"
             : "Guide: 10 times the pieces, 100 times less error";
+        $("shape-label").textContent = rule === "gauss" ? "Polynomial through the points" : "Strips";
+        $("n-name").textContent = rule === "gauss" ? "Number of points n" : "Number of pieces n";
 
         $("a-out").value = a.toFixed(2);
         $("b-out").value = b.toFixed(2);
         $("n-out").value = n;
         $("rule-name").textContent = name;
-        $("width").textContent = format(h);
+        $("evaluations").textContent = Riemann.evaluations(rule, n);
         $("approx").textContent = format(Riemann.sum(rule, fn.f, a, b, n));
         $("exact").textContent = format(Riemann.exact(fn, a, b));
-        $("error").textContent = format(current[1]);
+        $("error").textContent = format(errors[n - 1][1]);
     }
 
     document.querySelectorAll('input[name="function"]').forEach(input =>

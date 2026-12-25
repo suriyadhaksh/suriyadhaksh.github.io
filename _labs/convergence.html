@@ -1,0 +1,71 @@
+---
+title: Convergent or not?
+summary: Guess a limit, draw a band around it, and check whether the sequence ever settles inside.
+topic: functional-analysis
+order: 1
+theme: rust
+banner: /assets/img/labs/convergence.svg
+script: /assets/js/labs/convergence.js
+---
+<div class="lab-bench">
+    <section class="lab-plot lab-main">
+        <h2>Terms and the band around L</h2>
+        <div class="lab-canvas"><canvas id="terms-plot" role="img" aria-label="The terms of the sequence and a band of half-width epsilon around the proposed limit L. The readouts say whether the terms settle in the band."></canvas></div>
+        <div class="lab-legend"><span class="key-band">Within ε of L</span><span>Terms inside</span><span class="key-highlight">Terms outside</span></div>
+    </section>
+
+    <div class="lab-side">
+        <fieldset>
+            <legend>Sequence aₙ</legend>
+            <div class="lab-choices">
+                <label><input type="radio" name="sequence" value="inverse" checked>1/n</label>
+                <label><input type="radio" name="sequence" value="alternating">(−1)ⁿ/n</label>
+                <label><input type="radio" name="sequence" value="euler">(1 + 1/n)ⁿ</label>
+                <label><input type="radio" name="sequence" value="flip">(−1)ⁿ</label>
+                <label><input type="radio" name="sequence" value="sine">sin n</label>
+                <label><input type="radio" name="sequence" value="root">√n</label>
+            </div>
+        </fieldset>
+        <div class="lab-control">
+            <label for="limit">Proposed limit L <output id="limit-out" for="limit"></output></label>
+            <input type="range" id="limit" min="-0.5" max="1.5" step="0.05">
+        </div>
+        <div class="lab-control">
+            <label for="eps">Tolerance ε <output id="eps-out" for="eps"></output></label>
+            <input type="range" id="eps" min="0.01" max="1.5" step="0.01" value="0.2">
+        </div>
+        <div class="lab-control">
+            <label for="terms">Terms shown <output id="terms-out" for="terms"></output></label>
+            <input type="range" id="terms" min="10" max="200" step="10" value="40">
+        </div>
+        <dl class="lab-readouts">
+            <div><dt>Shown outside the band</dt><dd id="outside"></dd></div>
+            <div><dt>Stays in the band</dt><dd id="settles"></dd></div>
+            <div><dt>Is L the limit?</dt><dd id="verdict"></dd></div>
+        </dl>
+    </div>
+
+    <section class="lab-plot lab-second">
+        <h2>Distance to L</h2>
+        <div class="lab-canvas"><canvas id="gap-plot" role="img" aria-label="Distance from each term to L, on a logarithmic scale, with a dashed line at epsilon."></canvas></div>
+        <div class="lab-legend"><span class="key-highlight">Distance from aₙ to L</span><span class="key-guide">ε</span></div>
+    </section>
+</div>
+
+<div class="lab-text">
+    <h2>Try it</h2>
+    <ol>
+        <li>Stay on $1/n$ with $L = 0$ and shrink $\varepsilon$. The terms take longer to settle, but they always do. Now set $L = 0.1$ with $\varepsilon = 0.2$. They still settle. Which $\varepsilon$ shows that $0.1$ is not the limit?</li>
+        <li>Pick $(1 + 1/n)^n$ and look for its limit. Which famous number is it?</li>
+        <li>Pick $(-1)^n$ with $L = 1$. Half the terms hit $L$ exactly. Why is that not enough? Is there any $L$ that works for $\varepsilon = 0.5$?</li>
+        <li>Compare $\sin n$ and $\sqrt{n}$. Neither has a limit, but they fail in different ways.</li>
+    </ol>
+
+    <h2>How it works</h2>
+    <p>A sequence $a_1, a_2, a_3, \dots$ converges to $L$ if, for every tolerance $\varepsilon > 0$, there is an $N$ such that</p>
+    $$|a_n - L| < \varepsilon \quad \text{for all } n \ge N$$
+    <p>Read it as a challenge. Someone picks a band around $L$, as thin as they like. You must answer with a point in the sequence after which no term ever leaves the band. If you can always answer, $L$ is the limit.</p>
+    <p>Two words do the work. It has to be <em>every</em> $\varepsilon$, because a wide band around the wrong $L$ can still catch everything. And it has to be <em>all</em> later terms, because $(-1)^n$ returns to $1$ again and again without ever staying there.</p>
+    <p>Looking at a finite number of terms never proves convergence. The answers in the readouts use what is known about each formula, not only the terms on screen.</p>
+    <p>The same definition works far beyond numbers. Replace $|a_n - L|$ with a distance between functions, and you can ask whether a sequence of functions converges. That is where functional analysis begins.</p>
+</div>

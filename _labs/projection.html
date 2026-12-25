@@ -1,0 +1,76 @@
+---
+title: Orthogonal projection
+summary: Drop a vector onto a line at a right angle, and see why that gives the closest point.
+topic: functional-analysis
+order: 3
+theme: plum
+banner: /assets/img/labs/projection.svg
+script: /assets/js/labs/projection.js
+---
+<div class="lab-bench">
+    <section class="lab-plot lab-main">
+        <h2>Drag v, or turn the line</h2>
+        <div class="lab-canvas"><canvas id="plane-plot" role="img" aria-label="A vector v, a line through the origin, and the projection Pv of v onto the line. The readouts give the values."></canvas></div>
+        <div class="lab-legend"><span>v</span><span class="key-highlight">Projection Pv</span><span class="key-error">Error v − Pv</span><span class="key-muted">Line</span></div>
+    </section>
+
+    <div class="lab-side">
+        <fieldset>
+            <legend>Projection</legend>
+            <div class="lab-choices">
+                <label><input type="radio" name="kind" value="orthogonal" checked>Orthogonal</label>
+                <label><input type="radio" name="kind" value="oblique">Oblique</label>
+            </div>
+        </fieldset>
+        <div class="lab-control" id="slant-control">
+            <label for="slant">Angle to the line <output id="slant-out" for="slant"></output></label>
+            <input type="range" id="slant" min="30" max="150" value="50">
+        </div>
+        <div class="lab-control">
+            <label for="line">Direction of the line <output id="line-out" for="line"></output></label>
+            <input type="range" id="line" min="0" max="179" value="25">
+        </div>
+        <div class="lab-control">
+            <label for="vx">v, first entry <output id="vx-out" for="vx"></output></label>
+            <input type="range" id="vx" min="-3" max="3" step="0.05" value="1.2">
+        </div>
+        <div class="lab-control">
+            <label for="vy">v, second entry <output id="vy-out" for="vy"></output></label>
+            <input type="range" id="vy" min="-3" max="3" step="0.05" value="2.5">
+        </div>
+        <dl class="lab-readouts">
+            <div><dt>Matrix P</dt><dd><div class="lab-matrix" id="matrix"></div></dd></div>
+            <div><dt>Pv</dt><dd id="pv"></dd></div>
+            <div><dt>Length of v − Pv</dt><dd id="distance"></dd></div>
+            <div><dt>Shortest possible</dt><dd id="shortest"></dd></div>
+            <div><dt>(v − Pv) · u</dt><dd id="inner"></dd></div>
+            <div><dt>P² = P?</dt><dd id="twice"></dd></div>
+            <div><dt>P = Pᵀ?</dt><dd id="symmetric"></dd></div>
+        </dl>
+    </div>
+
+    <section class="lab-plot lab-second">
+        <h2>Distance from v to each point of the line</h2>
+        <div class="lab-canvas"><canvas id="distance-plot" role="img" aria-label="Distance from v to the point t u on the line, against t, with the projection marked."></canvas></div>
+        <div class="lab-legend"><span>Distance</span><span class="key-guide">Closest point</span></div>
+    </section>
+</div>
+
+<div class="lab-text">
+    <h2>Try it</h2>
+    <ol>
+        <li>Drag $v$ around and watch the lower plot. Where on the curve does $Pv$ always sit?</li>
+        <li>Drag $v$ onto the line. What does $P$ do to it? This is what $P^2 = P$ means: once you are on the line, projecting again changes nothing.</li>
+        <li>Place $v$ at a right angle to the line. Where does $Pv$ go?</li>
+        <li>Switch to oblique. $P^2 = P$ still holds, so this is still a projection. What is lost?</li>
+    </ol>
+
+    <h2>How it works</h2>
+    <p>Take a line through the origin in the direction of a unit vector $u$. The orthogonal projection of $v$ onto the line is</p>
+    $$Pv = (u \cdot v)\,u, \qquad P = u u^{T}$$
+    <p>What is left over, $v - Pv$, is perpendicular to the line. That is exactly why $Pv$ is the closest point. For any other point $tu$ on the line, Pythagoras gives</p>
+    $$\|v - tu\|^2 = \|v - Pv\|^2 + \|Pv - tu\|^2$$
+    <p>and the last term is smallest, namely zero, when $tu = Pv$.</p>
+    <p>A matrix with $P^2 = P$ is a projection. If it also satisfies $P = P^{T}$, it is an orthogonal one. An oblique projection moves $v$ to the line at a slant, so it still lands on the line, but not at the closest point.</p>
+    <p>Nothing here really needs two dimensions. In a Hilbert space the vectors can be functions, and the line can be any closed subspace, such as all polynomials up to degree 5. The projection is then the best approximation from that subspace. Least squares, Fourier series and the finite element method all rest on this picture.</p>
+</div>

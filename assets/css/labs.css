@@ -340,6 +340,9 @@ a.topic-card .topic-status {
 
 .lab-legend .key-highlight::before { border-color: var(--plot-highlight); }
 .lab-legend .key-guide::before { border-top: 2px dashed var(--plot-axis); }
+.lab-legend .key-error::before { border-color: var(--plot-error); }
+.lab-legend .key-muted::before { border-color: var(--plot-axis); }
+.lab-legend .key-band::before { border-top: 12px solid var(--tint-blue); }
 
 /* Controls */
 .lab-side fieldset {
@@ -477,6 +480,19 @@ a.topic-card .topic-status {
 .lab-readouts dd.is-bad {
     color: var(--plot-error);
     font-weight: 500;
+}
+
+/* 2 by 2 matrix with square brackets */
+.lab-readouts .lab-matrix {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 2px 16px;
+    width: max-content;
+    padding: 4px 12px;
+    font-variant-numeric: tabular-nums;
+    border: solid var(--text);
+    border-width: 0 1.5px;
+    border-radius: 4px;
 }
 
 /* Explanation */

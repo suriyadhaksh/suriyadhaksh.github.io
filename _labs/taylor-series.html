@@ -1,0 +1,63 @@
+---
+title: Taylor series
+summary: Copy a curve near one point with a polynomial, and find out how far the copy can be trusted.
+topic: numerical-analysis
+order: 1
+theme: green
+banner: /assets/img/labs/taylor-series.svg
+script: /assets/js/labs/taylor-series.js
+---
+<div class="lab-bench">
+    <section class="lab-plot lab-main">
+        <h2>The function and its Taylor polynomial</h2>
+        <div class="lab-canvas"><canvas id="taylor-plot" role="img" aria-label="The function and its Taylor polynomial around the centre c. The readouts give the values."></canvas></div>
+        <div class="lab-legend"><span>f(x)</span><span class="key-highlight">Taylor polynomial</span><span class="key-guide" id="limit-key">Series converges between these lines</span></div>
+    </section>
+
+    <div class="lab-side">
+        <fieldset>
+            <legend>Function</legend>
+            <div class="lab-choices">
+                <label><input type="radio" name="function" value="sine" checked>sin x</label>
+                <label><input type="radio" name="function" value="exp">exp(x)</label>
+                <label><input type="radio" name="function" value="log">ln(1 + x)</label>
+                <label><input type="radio" name="function" value="bump">1/(1 + x²)</label>
+            </div>
+        </fieldset>
+        <div class="lab-control">
+            <label for="centre">Centre c <output id="centre-out" for="centre"></output></label>
+            <input type="range" id="centre" min="-6" max="6" step="0.1" value="0">
+        </div>
+        <div class="lab-control">
+            <label for="order">Order n <output id="order-out" for="order"></output></label>
+            <input type="range" id="order" min="0" max="20" value="3">
+        </div>
+        <dl class="lab-readouts">
+            <div><dt>Converges within</dt><dd id="radius"></dd></div>
+            <div><dt>Error within 0.5 of c</dt><dd id="near-error"></dd></div>
+            <div><dt>Next coefficient</dt><dd id="next"></dd></div>
+        </dl>
+    </div>
+
+    <section class="lab-plot lab-second">
+        <h2>Error at each x</h2>
+        <div class="lab-canvas"><canvas id="error-plot" role="img" aria-label="Error of the Taylor polynomial against x, with the error on a logarithmic scale."></canvas></div>
+    </section>
+</div>
+
+<div class="lab-text">
+    <h2>Try it</h2>
+    <ol>
+        <li>Stay on $\sin x$ with $c = 0$ and raise the order one step at a time. Every second step changes nothing. Which powers of $x$ are missing, and why?</li>
+        <li>Pick $1/(1+x^2)$ with $c = 0$ and raise the order to 20. The match gets better between $-1$ and $1$ and worse outside. Drag $c$ to $1$ and watch the dashed lines move.</li>
+        <li>Pick $\ln(1+x)$ with $c = 0$. The curve looks harmless at $x = 2$, but no order will reach it. What happens to the function at $x = -1$, and how far is that from $c$?</li>
+    </ol>
+
+    <h2>How it works</h2>
+    <p>Pick a centre $c$. The Taylor polynomial of order $n$ is the polynomial that matches the value of $f$ at $c$ and its first $n$ derivatives there:</p>
+    $$P_n(x) = \sum_{k=0}^{n} \frac{f^{(k)}(c)}{k!}\,(x-c)^k$$
+    <p>All the information comes from one point, so the match is best near $c$. For a function with $n+1$ continuous derivatives, the error is</p>
+    $$f(x) - P_n(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!}\,(x-c)^{n+1}$$
+    <p>for some $\xi$ between $c$ and $x$. Two things compete here. The factorial makes the error smaller, while the power $(x-c)^{n+1}$ makes it larger once you are more than 1 away from $c$. For $\sin x$ and $e^x$ the factorial always wins in the end, so the series works everywhere.</p>
+    <p>For $\ln(1+x)$ the derivatives grow as fast as the factorial, so the series only converges up to a fixed distance from $c$. That distance is set by the nearest point where the function breaks down, here $x = -1$. The function $1/(1+x^2)$ has no such point on the real line, but it does in the complex plane, at $x = \pm i$. The distance from $c$ to $\pm i$ is $\sqrt{1+c^2}$, and that is where the dashed lines are.</p>
+</div>

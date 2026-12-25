@@ -1,0 +1,68 @@
+---
+title: Interpolation error
+summary: Pass a polynomial through more and more points, and see why where you put them matters more than how many.
+topic: numerical-analysis
+order: 2
+theme: plum
+banner: /assets/img/labs/interpolation.svg
+script: /assets/js/labs/interpolation.js
+---
+<div class="lab-bench">
+    <section class="lab-plot lab-main">
+        <h2>A polynomial through the points</h2>
+        <div class="lab-canvas"><canvas id="fit-plot" role="img" aria-label="The function, the interpolation points and the polynomial through them. The readouts give the error."></canvas></div>
+        <div class="lab-legend"><span>f(x)</span><span class="key-highlight">Interpolating polynomial</span></div>
+    </section>
+
+    <div class="lab-side">
+        <fieldset>
+            <legend>Function</legend>
+            <div class="lab-choices">
+                <label><input type="radio" name="function" value="runge" checked>1/(1 + 25x²)</label>
+                <label><input type="radio" name="function" value="sine">sin πx</label>
+                <label><input type="radio" name="function" value="corner">|x|</label>
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend>Points</legend>
+            <div class="lab-choices">
+                <label><input type="radio" name="spacing" value="equal" checked>Equal spacing</label>
+                <label><input type="radio" name="spacing" value="chebyshev">Chebyshev</label>
+            </div>
+        </fieldset>
+        <div class="lab-control">
+            <label for="degree">Degree n <output id="degree-out" for="degree"></output></label>
+            <input type="range" id="degree" min="1" max="40" value="6">
+        </div>
+        <dl class="lab-readouts">
+            <div><dt>Points used</dt><dd id="count"></dd></div>
+            <div><dt>Largest error</dt><dd id="error"></dd></div>
+            <div><dt>With <span id="other-name"></span></dt><dd id="other-error"></dd></div>
+        </dl>
+    </div>
+
+    <section class="lab-plot lab-second">
+        <h2>Error as the degree goes up</h2>
+        <div class="lab-canvas"><canvas id="error-plot" role="img" aria-label="Largest error against polynomial degree for both ways of placing the points, with the error on a logarithmic scale."></canvas></div>
+        <div class="lab-legend"><span class="key-highlight" id="mine-key"></span><span class="key-muted" id="other-key"></span></div>
+    </section>
+</div>
+
+<div class="lab-text">
+    <h2>Try it</h2>
+    <ol>
+        <li>Stay on $1/(1+25x^2)$ with equal spacing and raise the degree from 6 to 20. The polynomial goes through more points of the curve. Where does it go wrong?</li>
+        <li>Keep degree 20 and switch to Chebyshev points. The number of points is the same. What changed about where they sit?</li>
+        <li>Pick $\sin \pi x$ with equal spacing. The error falls to almost nothing, then climbs again above a degree of about 20. The mathematics says it should keep falling, so what is left?</li>
+        <li>Pick $|x|$ with Chebyshev points. The error does fall, but slowly. What does this curve have that the others don't?</li>
+    </ol>
+
+    <h2>How it works</h2>
+    <p>Through $n+1$ points there is exactly one polynomial $p_n$ of degree $n$ or less. If $f$ is smooth enough, its error is</p>
+    $$f(x) - p_n(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!}\,\prod_{i=0}^{n} (x - x_i)$$
+    <p>for some $\xi$ in the interval. The first factor depends on the function. The second depends only on where you put the points.</p>
+    <p>With equal spacing, the product is far larger near the ends of the interval than in the middle. For $1/(1+25x^2)$ the derivatives grow quickly too, so the error near the ends grows without limit. This is called Runge's phenomenon. Chebyshev points crowd towards the ends:</p>
+    $$x_i = -\cos\left(\frac{(2i+1)\,\pi}{2n+2}\right), \qquad i = 0, \dots, n$$
+    <p>That makes the largest value of the product as small as it can be. For a smooth function, the error then drops by roughly the same factor with every extra degree. A corner, as in $|x|$, slows this down a lot.</p>
+    <p>Equal spacing has a second problem: it magnifies tiny rounding errors, and the magnification roughly doubles with each extra degree. That is why the error for $\sin \pi x$ climbs again.</p>
+</div>

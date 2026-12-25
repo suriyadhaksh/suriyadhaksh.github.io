@@ -1,8 +1,8 @@
 ---
-title: Riemann sums
-summary: Add up thin strips to find the area under a curve, and see how fast the answer improves.
+title: Numerical integration
+summary: Find the area under a curve with strips, trapezoids and Gauss points, and see which gets there first.
 topic: numerical-analysis
-order: 1
+order: 3
 theme: rust
 banner: /assets/img/labs/riemann-sums.svg
 script: /assets/js/labs/riemann-sums.js
@@ -10,8 +10,8 @@ script: /assets/js/labs/riemann-sums.js
 <div class="lab-bench">
     <section class="lab-plot lab-main">
         <h2>Area under the curve</h2>
-        <div class="lab-canvas"><canvas id="area-plot" role="img" aria-label="The function and the strips used to estimate the area under it. The readouts give the values."></canvas></div>
-        <div class="lab-legend"><span>f(x)</span><span class="key-highlight">Strips</span></div>
+        <div class="lab-canvas"><canvas id="area-plot" role="img" aria-label="The function and the shapes used to estimate the area under it. The readouts give the values."></canvas></div>
+        <div class="lab-legend"><span>f(x)</span><span class="key-highlight" id="shape-label"></span></div>
     </section>
 
     <div class="lab-side">
@@ -31,10 +31,11 @@ script: /assets/js/labs/riemann-sums.js
                 <label><input type="radio" name="rule" value="right">Right</label>
                 <label><input type="radio" name="rule" value="midpoint">Midpoint</label>
                 <label><input type="radio" name="rule" value="trapezoid">Trapezoid</label>
+                <label><input type="radio" name="rule" value="gauss">Gauss</label>
             </div>
         </fieldset>
         <div class="lab-control">
-            <label for="n">Number of pieces n <output id="n-out" for="n"></output></label>
+            <label for="n"><span id="n-name"></span> <output id="n-out" for="n"></output></label>
             <input type="range" id="n" min="1" max="100" value="8">
         </div>
         <div class="lab-control">
@@ -46,7 +47,7 @@ script: /assets/js/labs/riemann-sums.js
             <input type="range" id="b" min="0" max="24">
         </div>
         <dl class="lab-readouts">
-            <div><dt>Strip width</dt><dd id="width"></dd></div>
+            <div><dt>Times f is worked out</dt><dd id="evaluations"></dd></div>
             <div><dt><span id="rule-name"></span> sum</dt><dd id="approx"></dd></div>
             <div><dt>Exact area</dt><dd id="exact"></dd></div>
             <div><dt>Error</dt><dd id="error"></dd></div>
@@ -54,9 +55,9 @@ script: /assets/js/labs/riemann-sums.js
     </div>
 
     <section class="lab-plot lab-second">
-        <h2>Error as you add pieces</h2>
-        <div class="lab-canvas"><canvas id="error-plot" role="img" aria-label="Error against the number of pieces, both on logarithmic scales."></canvas></div>
-        <div class="lab-legend"><span>Error for this rule</span><span class="key-guide" id="guide-label"></span></div>
+        <h2>Error against work</h2>
+        <div class="lab-canvas"><canvas id="error-plot" role="img" aria-label="Error against the number of times the function is worked out, both on logarithmic scales."></canvas></div>
+        <div class="lab-legend"><span>This rule</span><span class="key-muted">Other rules</span><span class="key-guide" id="guide-label"></span></div>
     </section>
 </div>
 
@@ -67,6 +68,7 @@ script: /assets/js/labs/riemann-sums.js
         <li>Switch between left and right on $x^2$. One is always too small and the other always too big. Why? What do you get if you average them?</li>
         <li>Pick $\sin x$ from $0$ to $\pi$ with the left rule. The error falls much faster than the guide line. Now move $b$ a little and watch it slow down. What is special about $0$ and $\pi$?</li>
         <li>Pick $\sqrt{x}$ from $0$ with the midpoint rule. The error falls more slowly than the guide. Then move $a$ away from $0$ and compare.</li>
+        <li>Pick $e^{-x^2}$ and the Gauss rule. How many points does it need for an error below $10^{-6}$? How close does the trapezoid rule get with all 100 pieces?</li>
     </ol>
 
     <h2>How it works</h2>
@@ -75,4 +77,10 @@ script: /assets/js/labs/riemann-sums.js
     <p>The rule decides where the height $f(x_i^*)$ is read: at the left edge, the right edge or the middle of each piece. The trapezoid rule instead joins the two edge heights with a straight line. Where the curve is below the axis, the area counts as negative.</p>
     <p>For a smooth function, the left and right rules have an error roughly proportional to $\Delta x$. For the midpoint and trapezoid rules it is proportional to $\Delta x^2$. So ten times more pieces makes the first pair about 10 times better, and the second pair about 100 times better, for the same amount of work.</p>
     <p>On the error plot both axes are logarithmic, so these patterns become straight lines, and a steeper line means a better method. "Smooth" matters here: $\sqrt{x}$ is vertical at $x = 0$, which is why its error shrinks more slowly.</p>
+
+    <h2>Gaussian quadrature</h2>
+    <p>Every rule here does the same thing: it replaces $f$ with something simple that agrees with it at a few points, and integrates that instead. The left, right and midpoint rules use a constant on each piece, and the trapezoid rule uses a straight line. So the error in the area comes from the error in the interpolation.</p>
+    <p>Gaussian quadrature uses one polynomial over the whole interval, and also chooses the best places to read $f$:</p>
+    $$\int_a^b f(x)\,dx \;\approx\; \frac{b-a}{2} \sum_{i=1}^{n} w_i \, f(x_i)$$
+    <p>The points $x_i$ are the roots of a Legendre polynomial, moved from $[-1, 1]$ to $[a, b]$, and the $w_i$ are matching weights. With $n$ points the rule is exact for every polynomial of degree up to $2n - 1$, so two points are enough for $x^2$. For very smooth functions the error drops so fast that it is not a straight line even on this plot. It stops at about $10^{-14}$, which is the limit of computer arithmetic. For $\sqrt{x}$ from $0$ Gauss is still ahead, but its error falls along a straight line like the others, because no polynomial copies a vertical slope well.</p>
 </div>

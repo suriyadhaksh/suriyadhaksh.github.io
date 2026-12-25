@@ -1,0 +1,67 @@
+---
+title: Cauchy sequences
+summary: Tell whether a sequence settles down by comparing its terms with each other, without knowing the limit.
+topic: functional-analysis
+order: 2
+theme: blue
+banner: /assets/img/labs/cauchy.svg
+script: /assets/js/labs/cauchy.js
+---
+<div class="lab-bench">
+    <section class="lab-plot lab-main">
+        <h2>Terms from N onwards</h2>
+        <div class="lab-canvas"><canvas id="terms-plot" role="img" aria-label="The terms of the sequence, with a box around the range covered by all terms from the cutoff N on. The readouts give the spread."></canvas></div>
+        <div class="lab-legend"><span>Terms from N on</span><span class="key-band">Range they cover</span><span class="key-muted">Earlier terms</span></div>
+    </section>
+
+    <div class="lab-side">
+        <fieldset>
+            <legend>Sequence aₙ</legend>
+            <div class="lab-choices">
+                <label><input type="radio" name="sequence" value="squares" checked>1 + 1/4 + … + 1/n²</label>
+                <label><input type="radio" name="sequence" value="harmonic">1 + 1/2 + … + 1/n</label>
+                <label><input type="radio" name="sequence" value="root2">First n digits of √2</label>
+                <label><input type="radio" name="sequence" value="flip">(−1)ⁿ</label>
+            </div>
+        </fieldset>
+        <div class="lab-control">
+            <label for="cutoff">Cutoff N <output id="cutoff-out" for="cutoff"></output></label>
+            <input type="range" id="cutoff" min="1" max="60">
+        </div>
+        <div class="lab-control">
+            <label for="eps">Tolerance ε <output id="eps-out" for="eps"></output></label>
+            <input type="range" id="eps" min="0.02" max="1" step="0.01" value="0.2">
+        </div>
+        <dl class="lab-readouts">
+            <div><dt>Spread from N on</dt><dd id="spread"></dd></div>
+            <div><dt>Below ε?</dt><dd id="within"></dd></div>
+            <div><dt>First N that works</dt><dd id="first"></dd></div>
+            <div><dt>Cauchy?</dt><dd id="is-cauchy"></dd></div>
+            <div><dt>Limit</dt><dd id="limit"></dd></div>
+        </dl>
+    </div>
+
+    <section class="lab-plot lab-second">
+        <h2>How far apart are the terms?</h2>
+        <div class="lab-canvas"><canvas id="gap-plot" role="img" aria-label="Spread of the terms from N on, distance from term N to term 2N, and distance to the next term, on a logarithmic scale."></canvas></div>
+        <div class="lab-legend"><span class="key-highlight">Spread from N on</span><span>From term N to term 2N</span><span class="key-muted">To the next term</span><span class="key-guide">ε</span></div>
+    </section>
+</div>
+
+<div class="lab-text">
+    <h2>Try it</h2>
+    <ol>
+        <li>Stay on the sum of $1/k^2$ and move $N$ to the right. The box around the remaining terms gets flatter. Shrink $\varepsilon$ and find the first $N$ that works.</li>
+        <li>Pick the sum of $1/k$. The steps get smaller and smaller, just as before. Now look at the line from term $N$ to term $2N$. Does it ever fall below $1/2$?</li>
+        <li>Pick the digits of $\sqrt{2}$: $1$, $1.4$, $1.41$, and so on. Every term is a fraction. Is the limit one?</li>
+    </ol>
+
+    <h2>How it works</h2>
+    <p>To check that a sequence converges, you compare its terms with the limit. But often the limit is the very thing you are looking for. Cauchy's idea was to compare the terms with each other. A sequence is Cauchy if, for every $\varepsilon > 0$, there is an $N$ such that</p>
+    $$|a_m - a_n| < \varepsilon \quad \text{for all } m, n \ge N$$
+    <p>It is not enough for neighbours to be close. For the sum of $1/k$, the step to the next term shrinks to zero, yet</p>
+    $$a_{2N} - a_N = \frac{1}{N+1} + \dots + \frac{1}{2N} \;\ge\; N \cdot \frac{1}{2N} = \frac{1}{2}$$
+    <p>So however far along you start, there are always two later terms at least $1/2$ apart. The sum grows without limit, only very slowly.</p>
+    <p>Every convergent sequence is Cauchy. Whether the reverse holds depends on where you live. The digits of $\sqrt{2}$ form a Cauchy sequence of fractions, but no fraction is waiting at the end. The fractions have a hole there. The real numbers have no such holes, so every Cauchy sequence of real numbers has a real limit. A space with this property is called <strong>complete</strong>.</p>
+    <p>Complete spaces of functions are called Banach spaces when they come with a norm, and Hilbert spaces when that norm comes from an inner product. In them, you can show that a solution exists by building a Cauchy sequence, without ever writing the solution down.</p>
+</div>
